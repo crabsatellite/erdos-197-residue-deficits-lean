@@ -1,0 +1,395 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=1in,vmargin=0.88in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+
+\begin{document}
+
+\title{Residue deficits of 3-permutable sets}
+\author{Alex Chengyu Li}
+\date{November 2026}
+\subjclass[2020]{Primary 11B25; Secondary 05A05}
+
+\begin{abstract}
+Colour the positive integers with two colours and list each colour
+separately. Erd\H{o}s problem~197 asks if both lists can avoid putting
+the middle value of any equally spaced triple between its endpoints.
+We prove a necessary condition for such a colouring. Fix a positive
+divisor, a remainder and a number $K$. In every sufficiently large
+interval from $T$ to $2T$, each colour must occur more than $K$ times
+among the numbers with that remainder. A set with such a list cannot
+contain every integer from $T$ to $2T-C$ at arbitrarily large scales
+for a fixed $C$. The proof reduces the case of a bounded number of
+omissions to this earlier result. The argument removes the
+additional hypothesis in Kasel's Theorem~B1 on doubling blocks with
+boundedly many omissions. A construction of Geneson allows the
+fraction of omissions to tend to zero along some scales. The existence
+of a colouring with the required lists remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Suppose $1,2,3$ are all red. The list $1,2,3$ puts the middle value $2$
+between $1$ and $3$, and so does the list $3,2,1$. The list $1,3,2$
+puts $2$ after both. Now colour all positive integers red or blue.
+Can we list each colour, with every number of that colour appearing
+exactly once at a finite position, so that the middle value of every
+equally spaced triple in its colour is listed before both endpoints or
+after both?
+
+We write $\N=\{1,2,3,\dots\}$ and $\Z$ for the integers. An
+\emph{enumeration} of an infinite set $S\subseteq\N$ is a bijection
+from $\N$ to $S$. We write $x\prec y$ when $x$ is listed before $y$.
+An order is \emph{AP-free} if for every $x<y<z$ in $S$ with $x+z=2y$,
+the middle value $y$ precedes both $x,z$ or follows both. A set is
+\emph{3-permutable} if it has an AP-free enumeration
+\cite[Definition~1]{Kasel26}. Equivalently it has an AP-free linear
+order in which every element has finitely many predecessors
+\cite[Lemma~3.2]{Geneson26}.
+
+Davis, Entringer, Graham and Simmons \cite{DEGS77} showed that one
+colour fails and three colours suffice, and asked whether two suffice
+\cite[Section~1]{Kasel26}. Erd\H{o}s and Graham repeated the question
+\cite{EG79,EG80}. It remains open as Problem~197 in the Erd\H{o}s
+problems collection \cite{Bloom197}.
+Kasel \cite[Theorem~21]{Kasel26} ruled out assigning the successive
+blocks $(2^t,2^{t+1}]$ to alternating colours. On the other hand,
+Geneson \cite[Theorem~1.1]{Geneson26} constructed a 3-permutable set
+whose proportion among the first $N$ integers approaches at least
+$2/3$ along a sequence of $N$, disproving the density conjecture
+of LeSaulnier and Vijay \cite{LV11}.
+
+\paragraph{Counting what a set leaves out.}
+For integer endpoints $a,b$, write $[a,b]$ for all integers from $a$
+through $b$. Fix a positive divisor $q$ and a remainder $r$ modulo $q$.
+In $[T,2T]$, keep
+only the numbers with that remainder. The \emph{deficit} of $S$ is
+how many of those numbers are missing from $S$. For example, consider
+the multiples of $3$ from $45$ to $90$. If $48$ and $51$ are the only
+ones missing, every multiple of $9$ in the interval is present.
+The other two groups of multiples of $3$ have remainders $3$ and $6$
+modulo $9$. With only two omissions, at least one of these three
+groups is always complete. Dividing $45,54,63,72,81,90$ by $9$
+gives the consecutive integers $5,6,7,8,9,10$.
+
+The same idea applies to every fixed number $K$ of possible omissions.
+If at most $K$ numbers are missing, splitting the class into $K+1$
+groups leaves a complete group. If the deficit were at most $K$ at
+arbitrarily large scales, some fixed group would be complete at
+arbitrarily large scales. Subtract the group's remainder and divide by its modulus. An equally
+spaced triple stays equally spaced, and its middle value stays the
+middle value. The order in which the selected numbers are listed
+therefore still works after this rescaling. A complete group becomes a
+run of consecutive integers. Rounding the endpoints loses at most a
+fixed number of places, so the run contains every integer from its
+start $L$ to $2L-C$ for a fixed $C$. Such runs cannot occur at
+arbitrarily large scales in a 3-permutable set. Section~\ref{sec:interval}
+derives this earlier obstruction from Kasel's theorem and records
+Lopez's alternative route \cite{LopezGadget,LopezTower}.
+Section~\ref{sec:proof} uses the obstruction to rule out bounded
+deficits.
+
+\begin{theorem}\label{thm:main}
+Let $S\subseteq\N$ be 3-permutable. For every integer $q\ge1$ and every
+integer $r$,
+\[
+ D_{q,r}(T)\coloneqq\#\{n\in[T,2T]:\ n\equiv r\pmod q,\ n\notin S\}
+ \longrightarrow\infty
+\]
+as the integer $T$ tends to infinity.
+\end{theorem}
+
+In words, fix the set, the divisor, the remainder and a nonnegative
+integer $K$. There is a threshold, which may depend on all four,
+such that the deficit exceeds $K$ for every integer $T$ from that
+threshold onward. If red and blue are both
+3-permutable, applying the theorem to red forces blue to occur more
+than $K$ times and applying it to blue forces the same for red.
+The result rules out colourings that put all but a fixed number of
+points of a remainder class in one colour at arbitrarily large scales.
+Section~\ref{sec:cons} gives explicit consequences.
+Section~\ref{sec:sharp} shows that the missing fraction can tend to
+zero along some scales, and Section~\ref{sec:relation} compares the
+result with Kasel's conditional theorem \cite{KaselNotes} and
+Lopez's account of the remaining question \cite[\S5.6]{LopezOverview}.
+
+\section{The interval lemma}\label{sec:interval}
+
+\begin{lemma}\label{lem:pullback}
+Let $S\subseteq\N$ be 3-permutable, let $Q\ge1$ and $a\ge0$ be integers,
+and let $S'$ be an infinite set of positive integers with $Qm+a\in S$ for
+all $m\in S'$. Then $S'$ is 3-permutable.
+\end{lemma}
+
+\begin{proof}
+Let $\prec$ be the AP-free order of an enumeration of $S$, and put
+$m\prec' m'$ when $Qm+a\prec Qm'+a$. Since $m\mapsto Qm+a$ is increasing,
+$\prec'$ is a linear order of $S'$ in which every element has finitely many
+predecessors; as $S'$ is infinite, it is the order of an enumeration. A
+progression $m_1<m_2<m_3$ in $S'$ maps to a progression in $S$, compared in
+the same way, so $\prec'$ is AP-free.
+\end{proof}
+
+With $Q=1$ the lemma covers restriction to infinite subsets ($a=0$) and
+translation ($S'=\{m\in\N:m+a\in S\}$). We use Kasel's core theorem in the
+following form; in his notation $b_j=M+j$ and $t_i=2M-i$, and the three
+relations are his axioms $t_5\prec b_5$, $t_3\prec b_6$, $t_{10}\prec b_3$.
+
+\begin{theorem}[{Kasel \cite[Theorem~22]{Kasel26}}]\label{thm:kasel}
+Let $M\ge16$ with $M\equiv0\pmod 8$. No AP-free linear order $\prec$ of
+$[M+1,2M]$ satisfies
+\[
+ 2M-5\prec M+5,\qquad 2M-3\prec M+6,\qquad 2M-10\prec M+3.
+\]
+\end{theorem}
+
+Kasel uses it, via his reduction \cite[Theorem~16]{Kasel26}, with the
+anchors $15,16$ and the scales $M=2^{2t-1}$. As it holds at every
+$M\equiv0\pmod 8$, and a translation lets any two consecutive integers in a
+3-permutable set play the role of $15,16$, the same argument gives:
+
+\begin{lemma}\label{lem:interval}
+Let $S\subseteq\N$ be 3-permutable and let $K\ge0$ be an integer. Then
+$[T,2T-K]\subseteq S$ for only finitely many positive integers $T$.
+\end{lemma}
+
+\begin{proof}
+Suppose $[T,2T-K]\subseteq S$ for every $T$ in an infinite set
+$\mathcal T$. Fix $T_0\in\mathcal T$ with $T_0\ge K+31$. Then $a\coloneqq
+T_0$ and $a+1$ lie in $[T_0,2T_0-K]\subseteq S$. Put $h\coloneqq a-15\ge
+K+16$ and $S'\coloneqq\{m\in\N:m+h\in S\}$ ($S'$ is infinite because $S$
+is). By Lemma~\ref{lem:pullback},
+$S'$ is 3-permutable, and $15,16\in S'$. Fix an enumeration of $S'$ with
+AP-free order $\prec$, and let $N_0$ exceed every element of $S'$ that
+precedes $15$ or $16$.
+
+For $T\in\mathcal T$ put $U\coloneqq T-\lceil(K+h)/2\rceil$ and
+$M\coloneqq8\lfloor U/8\rfloor$. Then $2M+h\le2U+h\le2T-K$, and $M\ge U-7$
+gives $M+1+h\ge T+\lfloor(h-K)/2\rfloor-6\ge T+2$. Hence
+$[M+1+h,2M+h]\subseteq[T,2T-K]\subseteq S$, that is, $[M+1,2M]\subseteq
+S'$. Since $M\to\infty$ along $\mathcal T$, we may choose $T$ with
+$M\ge\max(16,N_0)$. Then $M\equiv0\pmod 8$, and every element of $[M+1,2M]$
+follows both $15$ and $16$. The triples
+\[
+ (15,\,M+5,\,2M-5),\qquad(15,\,M+6,\,2M-3),\qquad(16,\,M+3,\,2M-10)
+\]
+are progressions with increasing entries, since $M\ge16$, and in each the
+first entry precedes the other two. As $\prec$ is AP-free, the third entry
+precedes the second. So the order induced on $[M+1,2M]$, which is AP-free,
+satisfies the three relations of Theorem~\ref{thm:kasel}, a contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:interval}
+(a) Lemma~\ref{lem:interval} is not new. Lopez's Corollary~I
+\cite{LopezGadget}, verified in Lean, states: if $S$ is 3-permutable and
+$v,v+1\in S$, then only finitely many $P$ satisfy $[P,2P-v+6]\subseteq S$.
+Choosing $v\ge K+6$ with $v,v+1$ in one interval $[T_0,2T_0-K]\subseteq S$
+gives Lemma~\ref{lem:interval}. Our proof derives that lemma from
+Theorem~\ref{thm:kasel} before applying the subdivision argument.
+(b) By a Lean proof in \cite{Trureturing9626}, Kasel's full order gadget
+$\mathrm{OG}(M)$ is infeasible for every $M\ge16$, as he conjectured
+\cite[Remark~30]{Kasel26}; the argument above forces all fifteen guards of
+$\mathrm{OG}(M)$, so with this input $M\equiv0\pmod 8$ is not needed.
+(c) The case $K=2$, $T=2^m+1$ (no 3-permutable set contains
+$(2^m,2^{m+1}]$ for infinitely many $m$) is Kasel's Theorem~B1$_0$
+\cite[notes/88, item~3]{KaselNotes}.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Suppose the conclusion fails. Then there are an integer $K\ge0$ and an
+infinite set $\mathcal T$ of positive integers with $D_{q,r}(T)\le K$ for
+all $T\in\mathcal T$. Put $Q\coloneqq(K+1)q$. The class $r+q\Z$ is the
+disjoint union of the $K+1$ classes $r+iq+Q\Z$, $0\le i\le K$. For
+$T\in\mathcal T$ the at most $K$ integers counted by $D_{q,r}(T)$ lie in at
+most $K$ of these classes, so some $i$ satisfies
+$(r+iq+Q\Z)\cap[T,2T]\subseteq S$. One value of $i$ occurs for infinitely
+many $T$; let $\mathcal T'\subseteq\mathcal T$ be the set of these $T$ and
+let $a\in[0,Q-1]$ satisfy $a\equiv r+iq\pmod Q$. Thus every
+$n\in[T,2T]$ with $n\equiv a\pmod Q$ lies in $S$ when $T\in\mathcal T'$.
+
+Let $S'\coloneqq\{m\in\N:Qm+a\in S\}$. For $T\in\mathcal T'$ with $T>a$ put
+$L\coloneqq\lceil(T-a)/Q\rceil\ge1$. Every integer $m$ with
+$L\le m\le(2T-a)/Q$ satisfies $T\le Qm+a\le2T$, hence $m\in S'$. From
+$T-a>Q(L-1)$ we get $T-a\ge Q(L-1)+1$, so
+$2T-a\ge2Q(L-1)+2+a\ge Q(2L-2)$. Therefore $[L,2L-2]\subseteq S'$. As $T$
+runs through $\mathcal T'$, $L$ tends to infinity, so $S'$ is infinite and,
+by Lemma~\ref{lem:pullback}, 3-permutable; and $S'$ contains $[L,2L-2]$
+for infinitely many $L$. This contradicts Lemma~\ref{lem:interval} with
+$K=2$. \qed
+
+\section{Consequences}\label{sec:cons}
+
+\begin{corollary}\label{cor:mixing}
+Let $\N=A\sqcup B$ with $B$ 3-permutable. For every $q\ge1$ and every $r$,
+$\#\bigl(A\cap[T,2T]\cap(r+q\Z)\bigr)\to\infty$ as $T\to\infty$. In
+particular, in a solution of Problem~197 both parts have this property.
+\end{corollary}
+
+\begin{proof}
+$A\cap[T,2T]\cap(r+q\Z)$ is the set counted by $D_{q,r}(T)$ for the set
+$B$.
+\end{proof}
+
+Corollary~\ref{cor:mixing} also holds for partitions of
+$\N_0=\{0,1,2,\dots\}$, as in the Lean statement of formal-conjectures
+\cite[Remark~3]{Kasel26}. Intersecting both parts with $\N$ leaves
+$B\cap\N$ 3-permutable by restricting its enumeration. For $T\ge1$ the
+counts agree.
+
+\begin{corollary}\label{cor:blocks}
+Let $m\ge1$ and $K\ge0$ be integers and let $x_1<x_2<\cdots$ be positive
+integers with $x_{j+1}\ge2x_j-K$ for all $j$. Let $c$ be a colouring of
+$\N$ such that, for all $n\ge x_1$ outside a finite set $E$, $c(n)$
+depends only on $n\bmod m$ and on the index $j$ with $x_j\le n<x_{j+1}$.
+Then no infinite colour class of $c$ is 3-permutable.
+\end{corollary}
+
+\begin{proof}
+Let $S$ be an infinite class and write $I_j=[x_j,x_{j+1}-1]$. All but
+finitely many elements of $S$ lie in blocks $I_j$ that avoid $E$. If
+$n\in S\cap I_j$ is one of them, then $(n+m\Z)\cap I_j\subseteq S$. Since
+the blocks are finite, this happens for infinitely many $j$, and by the
+pigeonhole principle there are a residue $r$ and infinitely many $j$ with
+$(r+m\Z)\cap I_j\subseteq S$. For such $j$ and $T=x_j$, the integers counted
+by $D_{m,r}(T)$ lie in $[x_{j+1},2x_j]$, which has at most $K+1$ elements.
+As $x_j\to\infty$, this contradicts Theorem~\ref{thm:main}.
+\end{proof}
+
+For example, $x_j=2^{j-1}$ ($K=0$) gives colourings by bit length and
+$n\bmod m$, and $x_j=2^{j-1}+1$ ($K=1$) gives Kasel's blocks
+$(2^{j-1},2^j]$; $m$ may be odd.
+
+Colourings with spread-out classes are beyond Theorem~\ref{thm:main}, but
+some fall to Kasel's orbit obstruction \cite[Lemma~4]{Kasel26}: \emph{if
+$S$ is 3-permutable and $F\subseteq S$ is finite, no infinite sequence
+$u_0<u_1<\cdots$ in $S$ satisfies $u_{k+1}=2u_k-f_k$ with $f_k\in F$.}
+Hence, as in his ray-piercing lemma \cite[Lemma~9]{Kasel26} (stated for
+partitions), \emph{if $a\in S$ and $d\ge1$, then $a+2^kd\notin S$ for
+infinitely many $k$}; otherwise $u_j=a+2^{k_0+j}d$ gives
+$u_{j+1}=2u_j-a$. Write $n=\sum_{i\ge0}\varepsilon_i(n)2^i$ in binary.
+
+\begin{proposition}\label{prop:examples}
+\textup{(a)} Let $P,m\ge1$, let $(w_i)_{i\ge0}$ be integers with
+$w_{i+P}=w_i$, and let $c(n)$ depend only on
+$\sum_iw_i\varepsilon_i(n)\bmod m$. No colour class of $c$ is
+3-permutable. In particular neither Thue--Morse class is 3-permutable.
+
+\textup{(b)} Neither class of the colouring of $n$ by the parity of the
+number of zero digits in its binary expansion (without leading zeros) is
+3-permutable.
+\end{proposition}
+
+\begin{proof}
+(a) Let $a$ lie in a class and put $d=\sum_{j=0}^{m-1}2^{jP}$. For
+$2^k>a$, the binary digits of $a+2^kd$ are those of $a$ together with ones
+at the positions $k+jP$, $0\le j<m$, so the weighted digit sum grows by
+$\sum_jw_{k+jP}=mw_k\equiv0\pmod m$. Thus $a+2^kd$ has the colour of $a$
+for every such $k$, contrary to the ray lemma. For Thue--Morse take $P=1$,
+$m=2$, $w_i=1$, so $d=3$.
+
+(b) For the class with an even number of zero digits, take $F=\{1,4\}$ and
+$u_k=2^{2k+3}+2$, $v_k=2^{2k+4}+3$. Both have $2k+2$ zero digits, and
+$v_k=2u_k-1$, $u_{k+1}=2v_k-4$, so $u_0<v_0<u_1<v_1<\cdots$ contradicts the
+orbit obstruction. For the other class take $F=\{2,11\}$ and
+$u_k=2^{2k+5}+5$, $v_k=2^{2k+6}+8$, with $2k+3$ and $2k+5$ zero digits,
+$v_k=2u_k-2$ and $u_{k+1}=2v_k-11$. The anchors $1,4$ and $2,11$ have
+$0,2$ and $1,1$ zero digits, respectively.
+\end{proof}
+
+\section{Sharpness}\label{sec:sharp}
+
+Geneson \cite[Section~3]{Geneson26} puts $M_0=1$ and, for $k\ge1$,
+$L_k=4M_{k-1}$, $M_k=2L_k4^k$ and
+$B_k=\bigcup_{j=0}^{k}[L_k4^j+M_{k-1},\,2L_k4^j]$, and proves that $G=\bigcup_{k\ge1}B_k$ is 3-permutable
+\cite[Lemma~3.3]{Geneson26}. Let
+$T=L_k4^j+M_{k-1}$ with $0\le j\le k$. Then $[T,2T-2M_{k-1}]$ is one of the
+intervals of $B_k$, the elements of earlier blocks are at most $M_{k-1}$,
+and the next element of $G$ after $2L_k4^j$ is $4L_k4^j+M_{k-1}$ if $j<k$
+and $L_{k+1}+M_k=5M_k$ if $j=k$; both exceed $2T$. Hence
+$D_{1,0}(T)=2M_{k-1}$ exactly. Two consequences:
+\begin{enumerate}
+\item The constant $K$ in Lemma~\ref{lem:interval} must be fixed: $G$
+contains $[T,2T-K_T]$ for infinitely many $T$ with $K_T=2M_{k-1}$, and
+$K_T/T\le2M_{k-1}/(L_k4^k)=1/(2\cdot4^k)$ when $j=k$.
+\item Theorem~\ref{thm:main} cannot be strengthened to
+$D_{q,r}(T)\ge\varepsilon T$ for all large $T$: along $T=L_k4^k+M_{k-1}$ we
+have $D_{q,r}(T)\le D_{1,0}(T)=o(T)$. As Theorem~\ref{thm:main} requires,
+$D_{1,0}(T)=2M_{k-1}\to\infty$.
+\end{enumerate}
+
+\section{Relation to recent work}\label{sec:relation}
+
+\subsection*{Doubling blocks}
+Write $B(t)=(2^t,2^{t+1}]\cap\N$. Kasel's Theorem~B1
+\cite{KaselNotes} (notes/52, \S3.1 and paper2/main.tex) rules out
+3-permutability for sets that omit at most a fixed number $C$ of
+integers from infinitely many $B(t)$, under an additional hypothesis
+when $C>0$. Theorem~\ref{thm:main} gives this result unconditionally.
+Indeed $D_{1,0}(2^t)\le C+1$ on those scales, because $[2^t,2^{t+1}]$
+adds just the left endpoint to $B(t)$. This also gives the consequence
+for two-colour partitions in Kasel's Corollary~B1.1.
+
+Kasel's notes also treat complete remainder classes within doubling
+blocks. The results for moduli that are powers of two are proved in
+notes/82, \S2. The general statements Q-g and ASPLIT in notes/83, \S2,
+are conditional. A complete remainder class in infinitely many $B(t)$
+gives a deficit at most one on those scales and so is impossible.
+For example, consider a colouring that gives the multiples of three
+in each block to one colour and gives the rest to the other colour.
+The theorem excludes this pattern for every choice of the colours
+from block to block. The case in which a block contains every element
+of the remainder class also follows from the complete-interval
+obstructions, as described below. The new subdivision argument covers
+boundedly many omissions anywhere in the class.
+
+\subsection*{Complete intervals and growing omissions}
+Corollary~I \cite{LopezGadget} gives Lemma~\ref{lem:interval}
+(Remark~\ref{rem:interval}). Lemma~W$^*$ of \cite{LopezTower}
+applies Lopez's complete-interval obstruction to arithmetic
+progressions. If $w,w+\delta\in S$, $M\ge8$, and
+$w+\delta[M,2M+6]\subseteq S$, then some point in
+$w+\delta[M,M+3]$ is listed before $w$ or before $w+\delta$.
+For a fixed pair $w,w+\delta$, this can happen for only finitely
+many $M$ (Corollary~I$^*$ in \S2, and Remark~(1) in \S5 of
+\cite{LopezGadget}). To apply it to a complete remainder class
+modulo $q$, choose $w,w+q$ from a complete class in one large
+interval, with $w\ge8q$. For subsequent intervals set
+$M=\lceil(T-w)/q\rceil$. Then
+$T\le w+Mq\le T+q-1$ and $w+(2M+6)q\le 2T+8q-w-2\le2T-2$.
+This also fits inside a doubling block with its left endpoint
+removed, for example by taking $T=2^t+1$.
+
+Further obstructions due to Lopez apply to certain alternating runs
+\cite{LopezRho} and towers of near-doubling intervals
+\cite[Theorem~R$^*$]{LopezTower}. His overview \cite[\S5.6]{LopezOverview}
+asks whether the finite interval obstruction in his Theorem~I can
+tolerate omissions. Theorem~\ref{thm:main} treats a fixed number of
+omissions in arbitrarily large intervals of an infinite 3-permutable set. Section~\ref{sec:sharp} shows why replacing that bound
+by an arbitrary sublinear endpoint loss would give a false assertion.
+
+\subsection*{AI-use disclosure}
+I used OpenAI Codex for the underlying argument and manuscript drafting,
+and Claude (Anthropic) in preparing the short note. The research used the
+Proof Engine framework \cite{LiProofEngine2026}. I take responsibility
+for the mathematical statements, proofs, citations and exposition.
+
+\bibliographystyle{amsplain}
+\bibliography{erdos197_residue_deficit_note}
+
+\end{document}

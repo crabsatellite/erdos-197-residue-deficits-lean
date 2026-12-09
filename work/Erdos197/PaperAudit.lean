@@ -1,0 +1,51 @@
+import Erdos197.Base
+import Erdos197.Consequences
+import Erdos197.Examples
+import Erdos197.Interval
+import Erdos197.Lopez
+import Erdos197Interval.Basic
+import Erdos197Tower.Witness
+import Erdos197.Kasel
+import Erdos197.Main
+import Erdos197.Orbit
+import Erdos197.Relation
+import Erdos197.Sharpness
+
+#print axioms ResidueDeficits.affine_pullback
+#print axioms ResidueDeficits.threePermutable_iff_enumeration
+#print axioms ResidueDeficits.dyadic_deficit_eventually_gt
+#print axioms ResidueDeficits.dyadic_complete_class_obstruction
+#print axioms ResidueDeficits.dyadic_two_colour_mixing
+#print axioms ResidueDeficits.lopez_complete_class_rounding
+#print axioms Erdos197Interval.gadget_core
+#print axioms Erdos197Interval.gadget_thm
+#print axioms Erdos197Tower.witness
+#print axioms ResidueDeficits.lopez_affine_window_witness
+#print axioms ResidueDeficits.lopez_fixed_anchor_windows_finite
+#print axioms ResidueDeficits.lopez_rounded_affine_window
+#print axioms ResidueDeficits.lopez_complete_class_seed_anchors
+#print axioms ResidueDeficits.lopez_complete_class_after_fixed_anchors
+#print axioms ResidueDeficits.lopez_complete_class_eventually_missing
+#print axioms ResidueDeficits.lopez_complete_class_closed_doubling
+#print axioms ResidueDeficits.lopez_complete_class_dyadic
+#print axioms ResidueDeficits.geneson_terminal_ratio_real
+#print axioms ResidueDeficits.geneson_no_real_linear_deficit
+#print axioms ResidueDeficits.geneson_threePermutable
+#print axioms ResidueDeficits.geneson_window
+#print axioms ResidueDeficits.geneson_deficit_exact
+#print axioms ResidueDeficits.geneson_terminal_interval
+#print axioms ResidueDeficits.geneson_terminal_ratio_bound
+#print axioms ResidueDeficits.geneson_terminal_deficit_diverges
+#print axioms ResidueDeficits.geneson_terminal_ratio_tends_to_zero
+#print axioms ResidueDeficits.no_universal_linear_deficit_bound
+#print axioms ResidueDeficits.residue_deficit_eventually_gt
+#print axioms ResidueDeficits.interval_obstruction
+#print axioms ResidueDeficits.partition_mixing
+#print axioms ResidueDeficits.partition_mixing_nonnegative
+#print axioms ResidueDeficits.block_colouring_obstruction
+#print axioms ResidueDeficits.kasel_three_guard_core
+#print axioms ResidueDeficits.periodic_weight_colour_obstruction
+#print axioms ResidueDeficits.thue_morse_colour_obstruction
+#print axioms ResidueDeficits.zero_digit_parity_obstruction
+#print axioms ResidueDeficits.no_finite_anchor_orbit
+#print axioms ResidueDeficits.dyadic_ray_piercing

@@ -1,0 +1,151 @@
+work/Erdos197/Base.lean:9: def APFree {α : Type*} [LT α] (S : Set ℤ) (p : ℤ → α) : Prop :=
+work/Erdos197/Base.lean:13: theorem APFree.endpoints_before_iff {α : Type*} [Preorder α] {S : Set ℤ} {p : ℤ → α} (hp : APFree S p)
+work/Erdos197/Base.lean:21: theorem APFree.midpoint_before_iff {α : Type*} [Preorder α] {S : Set ℤ} {p : ℤ → α} (hp : APFree S p)
+work/Erdos197/Base.lean:29: theorem APFree.mono {S T : Set ℤ} {p : ℤ → ℕ} (hp : APFree S p) (h : T ⊆ S) :
+work/Erdos197/Base.lean:36: def ThreePermutable (S : Set ℤ) : Prop :=
+work/Erdos197/Base.lean:39: theorem threePermutable_restrict {S T : Set ℤ} (hS : ThreePermutable S)
+work/Erdos197/Base.lean:45: theorem affine_pullback {S T : Set ℤ} (hS : ThreePermutable S) {Q a : ℤ}
+work/Erdos197/Base.lean:64: def APFreeEnumeration (S : Set ℤ) (e : ℕ ≃ S) : Prop :=
+work/Erdos197/Base.lean:69: theorem threePermutable_iff_enumeration {S : Set ℤ} :
+work/Erdos197/Consequences.lean:6: noncomputable def classPoints (A : Set ℤ) (q r T : ℤ) : Finset ℤ := by
+work/Erdos197/Consequences.lean:10: theorem classPoints_eq_missing_of_partition {A B : Set ℤ} (q r : ℤ) {T : ℤ}
+work/Erdos197/Consequences.lean:22: theorem partition_mixing {A B : Set ℤ} (hB : ThreePermutable B)
+work/Erdos197/Consequences.lean:32: def ThreePermutableNonnegative (S : Set ℤ) : Prop :=
+work/Erdos197/Consequences.lean:35: theorem positive_restriction {B : Set ℤ} (hB : ThreePermutableNonnegative B) :
+work/Erdos197/Consequences.lean:48: theorem partition_mixing_nonnegative {A B : Set ℤ} (hB : ThreePermutableNonnegative B)
+work/Erdos197/Consequences.lean:57: def BlockResidueColouring {α : Type*} (c : ℤ → α) (x : ℕ → ℤ) (m : ℤ)
+work/Erdos197/Consequences.lean:63: theorem block_colouring_obstruction {α : Type*} (c : ℤ → α) (v : α) (x : ℕ → ℤ)
+work/Erdos197/Examples.lean:8: def bitPrefix : ℕ → ℕ → List Bool
+work/Erdos197/Examples.lean:13: theorem bits_join (k a d : ℕ) (ha : a < 2^k) (hd : 0 < d) :
+work/Erdos197/Examples.lean:55: def binaryZeroCount (n : ℕ) : ℕ := n.bits.count false
+work/Erdos197/Examples.lean:57: theorem bitPrefix_count_zero_small {k a : ℕ} (ha : a < 2^k) :
+work/Erdos197/Examples.lean:87: theorem binaryZeroCount_high_bit {k a : ℕ} (ha : a < 2^k) :
+work/Erdos197/Examples.lean:96: def weightedBits (w : ℕ → ℤ) (k : ℕ) : List Bool → ℤ
+work/Erdos197/Examples.lean:100: theorem bitPrefix_length (k a : ℕ) : (bitPrefix k a).length = k := by
+work/Erdos197/Examples.lean:105: theorem weightedBits_append (w : ℕ → ℤ) (k : ℕ) (a b : List Bool) :
+work/Erdos197/Examples.lean:115: theorem weightedBits_prefix (w : ℕ → ℤ) (j k a : ℕ) (ha : a < 2^k) :
+work/Erdos197/Examples.lean:143: def periodicMask (P : ℕ) : ℕ → ℕ
+work/Erdos197/Examples.lean:147: theorem periodicMask_pos (P m : ℕ) : 0 < periodicMask P (m+1) := by
+work/Erdos197/Examples.lean:151: theorem periodicMask_sum (P m : ℕ) : periodicMask P m =
+work/Erdos197/Examples.lean:160: theorem periodic_mask_weight (w : ℕ → ℤ) (P : ℕ) (hP : 0 < P)
+work/Erdos197/Examples.lean:182: theorem periodic_ray_weight (w : ℕ → ℤ) (P m : ℕ) (hP : 0 < P) (hm : 0 < m)
+work/Erdos197/Examples.lean:193: theorem periodic_weight_colour_obstruction {α : Type*} (c : ℤ → α) (v : α)
+work/Erdos197/Examples.lean:220: theorem thue_morse_colour_obstruction (v : ℤ) :
+work/Erdos197/Examples.lean:225: private theorem pow2_lower {n k : ℕ} (h : n ≤ k) : (2:ℕ)^n ≤ 2^k :=
+work/Erdos197/Examples.lean:228: theorem even_zero_witness_counts (k : ℕ) :
+work/Erdos197/Examples.lean:243: theorem odd_zero_witness_counts (k : ℕ) :
+work/Erdos197/Examples.lean:259: theorem alternating_orbit_contradiction {S : Set ℤ} (hS : ThreePermutable S)
+work/Erdos197/Examples.lean:298: theorem zero_digit_parity_obstruction (r : ℕ) :
+work/Erdos197/Interval.lean:6: theorem positions_bounded {S : Set ℤ} (p : ℤ → ℕ) (hp : Set.InjOn p S) (N : ℕ) :
+work/Erdos197/Interval.lean:16: theorem unbounded_of_positive_infinite {S : Set ℤ} (h : S.Infinite)
+work/Erdos197/Interval.lean:22: def roundedBlock (K h T : ℤ) : ℤ := 8 * ((T-(K+h+1)/2)/8)
+work/Erdos197/Interval.lean:24: theorem rounded_block_bounds (K h T : ℤ) (hh : K+16 ≤ h) :
+work/Erdos197/Interval.lean:32: theorem interval_obstruction {S : Set ℤ} (hS : ThreePermutable S) {K : ℤ} (hK : 0 ≤ K) :
+work/Erdos197/Kasel.lean:10: theorem ladder_next_iff (hp : APFree S p) (base d : ℤ) (hd : 0 < d)
+work/Erdos197/Kasel.lean:31: theorem ladder_phase (hp : APFree S p) (base d : ℤ) (hd : 0 < d)
+work/Erdos197/Kasel.lean:53: def mirrorRadius (d : ℤ) (i : ℕ) : ℤ := d + 2 * d * (i : ℤ)
+work/Erdos197/Kasel.lean:55: theorem mirrorRadius_pos {d : ℤ} (hd : 0 < d) (i : ℕ) :
+work/Erdos197/Kasel.lean:61: theorem mirrorRadius_mono {d : ℤ} (hd : 0 < d) : Monotone (mirrorRadius d) := by
+work/Erdos197/Kasel.lean:67: theorem mirror_pair_outward (hp : APFree (Set.Icc lo hi) p) {c d : ℤ} (hd : 0 < d)
+work/Erdos197/Kasel.lean:74: theorem mirror_pair_inward (hp : APFree (Set.Icc lo hi) p) {c d : ℤ} (hd : 0 < d)
+work/Erdos197/Kasel.lean:83: theorem mirror_neighbor_sign (hp : APFree (Set.Icc lo hi) p) {c d : ℤ} (hd : 0 < d)
+work/Erdos197/Kasel.lean:111: theorem mirror_outward_step (hp : APFree (Set.Icc lo hi) p)
+work/Erdos197/Kasel.lean:140: theorem mirror_outward_flood (hp : APFree (Set.Icc lo hi) p)
+work/Erdos197/Kasel.lean:156: theorem mirror_inward_flood (hp : APFree (Set.Icc lo hi) p)
+work/Erdos197/Kasel.lean:176: theorem mirror_outward_any (hp : APFree (Set.Icc lo hi) p)
+work/Erdos197/Kasel.lean:217: theorem mirror_inward_any (hp : APFree (Set.Icc lo hi) p)
+work/Erdos197/Kasel.lean:238: def kaselBlock (M : ℤ) : Set ℤ := Set.Icc (M+1) (2*M)
+work/Erdos197/Kasel.lean:240: private theorem odd_edge (M : ℤ) (hM : 12 ≤ M) (hmod : M % 4 = 0)
+work/Erdos197/Kasel.lean:267: private theorem earlier_of_not {M x y : ℤ} (hinj : Set.InjOn p (kaselBlock M))
+work/Erdos197/Kasel.lean:273: theorem kasel_layer_one (M : ℤ) (hM : 16 ≤ M) (hmod : M % 8 = 0)
+work/Erdos197/Kasel.lean:338: theorem kasel_flip (M : ℤ) (hM : 16 ≤ M) (hmod : M % 8 = 0)
+work/Erdos197/Kasel.lean:401: theorem kasel_three_guard_core (M : ℤ) (hM : 16 ≤ M) (hmod : M % 8 = 0)
+work/Erdos197/Lopez.lean:16: theorem lopez_affine_window_witness {S : Set ℤ} {p : ℤ → ℕ}
+work/Erdos197/Lopez.lean:60: theorem lopez_fixed_anchor_windows_finite {S : Set ℤ} {p : ℤ → ℕ}
+work/Erdos197/Main.lean:6: noncomputable def missingPoints (S : Set ℤ) (q r T : ℤ) : Finset ℤ := by
+work/Erdos197/Main.lean:10: noncomputable def deficit (S : Set ℤ) (q r T : ℤ) : ℕ := (missingPoints S q r T).card
+work/Erdos197/Main.lean:12: theorem mem_missingPoints {S : Set ℤ} {q r T n : ℤ} :
+work/Erdos197/Main.lean:19: def subclassIndex (K : ℕ) (q r n : ℤ) : Fin (K+1) :=
+work/Erdos197/Main.lean:27: theorem subclass_index_eq {K : ℕ} {q r n : ℤ} (hq : 0 < q) (i : Fin (K+1))
+work/Erdos197/Main.lean:53: theorem complete_subclass {S : Set ℤ} {q r T : ℤ} {K : ℕ}
+work/Erdos197/Main.lean:70: theorem cofinal_fixed_index {K : ℕ} {P : Fin (K+1) → ℤ → Prop}
+work/Erdos197/Main.lean:82: theorem normalized_residue {Q s a : ℤ} (_hQ : 0 < Q) (ha : a = s % Q) (m : ℤ) :
+work/Erdos197/Main.lean:89: theorem rounded_pullback_bounds {Q a T : ℤ} (hQ : 0 < Q) (ha : 0 ≤ a) (hT : a < T) :
+work/Erdos197/Main.lean:112: theorem residue_deficit_eventually_gt {S : Set ℤ} (hS : ThreePermutable S)
+work/Erdos197/Orbit.lean:6: theorem no_finite_anchor_orbit {S F : Set ℤ} (hS : ThreePermutable S)
+work/Erdos197/Orbit.lean:40: theorem dyadic_ray_piercing {S : Set ℤ} (hS : ThreePermutable S)
+work/Erdos197/Relation.lean:9: noncomputable def dyadicMissing (S : Set ℤ) (q r : ℤ) (t : ℕ) : Finset ℤ := by
+work/Erdos197/Relation.lean:13: theorem dyadic_missing_spec {S : Set ℤ} {q r n : ℤ} {t : ℕ} :
+work/Erdos197/Relation.lean:21: theorem dyadic_add_endpoint_bound (S : Set ℤ) (q r : ℤ) (t : ℕ) :
+work/Erdos197/Relation.lean:32: theorem dyadic_deficit_eventually_gt {S : Set ℤ} (hS : ThreePermutable S) (q r : ℤ)
+work/Erdos197/Relation.lean:45: theorem dyadic_complete_class_obstruction {S : Set ℤ} (hS : ThreePermutable S) (q r : ℤ)
+work/Erdos197/Relation.lean:54: theorem dyadic_two_colour_mixing {A B : Set ℤ}
+work/Erdos197/Relation.lean:72: theorem lopez_complete_class_rounding {T w q : ℤ} (hq : 1 ≤ q) (hw : 8*q ≤ w) :
+work/Erdos197/Relation.lean:90: theorem lopez_rounded_affine_window {T w q k : ℤ} (hq : 1 ≤ q) (hw : 8*q ≤ w)
+work/Erdos197/Relation.lean:106: theorem lopez_complete_class_seed_anchors {S : Set ℤ} {q r T : ℤ}
+work/Erdos197/Relation.lean:128: theorem lopez_complete_class_after_fixed_anchors {S : Set ℤ} {p : ℤ → ℕ} {q r w : ℤ}
+work/Erdos197/Relation.lean:156: theorem lopez_complete_class_eventually_missing {S : Set ℤ} (hS : ThreePermutable S)
+work/Erdos197/Relation.lean:168: theorem lopez_complete_class_closed_doubling {S : Set ℤ} (hS : ThreePermutable S)
+work/Erdos197/Relation.lean:177: theorem lopez_complete_class_dyadic {S : Set ℤ} (hS : ThreePermutable S)
+work/Erdos197/Relation.lean:191: theorem geneson_terminal_ratio_real (q r : ℤ) {ε : ℝ} (hε : 0 < ε) :
+work/Erdos197/Relation.lean:212: theorem geneson_no_real_linear_deficit (q r : ℤ) {ε : ℝ} (hε : 0 < ε) :
+work/Erdos197/Sharpness.lean:7: def reverseRank : ℕ → ℕ → ℕ
+work/Erdos197/Sharpness.lean:11: theorem reverseRank_lt (k n : ℕ) : reverseRank k n < 2^k := by
+work/Erdos197/Sharpness.lean:20: theorem reverseRank_inj (k : ℕ) {a b : ℕ} (ha : a < 2^k) (hb : b < 2^k) :
+work/Erdos197/Sharpness.lean:41: theorem reverseRank_apfree (k : ℕ) {a b c : ℕ} (hc : c < 2^k)
+work/Erdos197/Sharpness.lean:66: def stageMax : ℕ → ℕ
+work/Erdos197/Sharpness.lean:71: def stageScale (k : ℕ) : ℕ := 4 * stageMax k
+work/Erdos197/Sharpness.lean:73: def octaveScale (k j : ℕ) : ℕ := stageScale k * 4^j
+work/Erdos197/Sharpness.lean:75: def stageBlock (k : ℕ) : Set ℤ :=
+work/Erdos197/Sharpness.lean:79: def genesonSet : Set ℤ := ⋃ k : ℕ, stageBlock k
+work/Erdos197/Sharpness.lean:81: theorem stageMax_pos (k : ℕ) : 0 < stageMax k := by
+work/Erdos197/Sharpness.lean:88: theorem stageMax_strictMono : StrictMono stageMax := by
+work/Erdos197/Sharpness.lean:97: theorem octaveScale_pos (k j : ℕ) : 0 < octaveScale k j := by
+work/Erdos197/Sharpness.lean:102: theorem stageScale_le_octave (k j : ℕ) : stageScale k ≤ octaveScale k j := by
+work/Erdos197/Sharpness.lean:106: theorem octaveScale_succ (k j : ℕ) : octaveScale k (j+1) = 4*octaveScale k j := by
+work/Erdos197/Sharpness.lean:111: theorem octaveScale_mono (k : ℕ) : Monotone (octaveScale k) := by
+work/Erdos197/Sharpness.lean:115: theorem stageMax_eq_top (k : ℕ) : stageMax (k+1) = 2*octaveScale k (k+1) := by
+work/Erdos197/Sharpness.lean:119: theorem stageBlock_bounds {k : ℕ} {n : ℤ} (hn : n ∈ stageBlock k) :
+work/Erdos197/Sharpness.lean:129: theorem stageBlock_pos {k : ℕ} {n : ℤ} (hn : n ∈ stageBlock k) : 0 < n := by
+work/Erdos197/Sharpness.lean:134: theorem stageBlock_ordered {i k : ℕ} (hik : i < k) {a b : ℤ}
+work/Erdos197/Sharpness.lean:143: theorem stageBlock_unique {i k : ℕ} {a : ℤ} (hi : a ∈ stageBlock i) (hk : a ∈ stageBlock k) :
+work/Erdos197/Sharpness.lean:150: theorem stage_early_limit {i k : ℕ} (hi : i < k) {a : ℤ} (ha : a ∈ stageBlock i) :
+work/Erdos197/Sharpness.lean:155: theorem no_progression_one_old {k : ℕ} {a y z : ℤ} (ha : 1 ≤ a)
+work/Erdos197/Sharpness.lean:171: theorem no_progression_two_old {k : ℕ} {a y z : ℤ} (ha : 1 ≤ a)
+work/Erdos197/Sharpness.lean:178: noncomputable def stageOf (n : ℤ) : ℕ := by
+work/Erdos197/Sharpness.lean:182: theorem stageOf_eq {n : ℤ} {k : ℕ} (hn : n ∈ stageBlock k) : stageOf n = k := by
+work/Erdos197/Sharpness.lean:188: noncomputable def stagePosition (n : ℤ) : ℕ :=
+work/Erdos197/Sharpness.lean:193: theorem stagePosition_eq {n : ℤ} {k : ℕ} (hn : n ∈ stageBlock k) :
+work/Erdos197/Sharpness.lean:197: theorem stage_rank_bound {k : ℕ} {n : ℤ} (hn : n ∈ stageBlock k) :
+work/Erdos197/Sharpness.lean:205: theorem stage_position_ordered {i j : ℕ} {a b : ℤ} (hij : i < j)
+work/Erdos197/Sharpness.lean:221: theorem stage_no_cross_progression {a b c : ℤ} {i j k : ℕ}
+work/Erdos197/Sharpness.lean:240: theorem geneson_threePermutable : ThreePermutable genesonSet := by
+work/Erdos197/Sharpness.lean:291: def sharpT (k j : ℕ) : ℤ := (octaveScale k j : ℤ) + stageMax k
+work/Erdos197/Sharpness.lean:293: theorem geneson_window {k j : ℕ} (hj : j ≤ k+1) {n : ℤ}
+work/Erdos197/Sharpness.lean:332: theorem geneson_missing_exact {k j : ℕ} (hj : j ≤ k+1) :
+work/Erdos197/Sharpness.lean:350: theorem geneson_deficit_exact {k j : ℕ} (hj : j ≤ k+1) :
+work/Erdos197/Sharpness.lean:357: theorem geneson_terminal_interval (k : ℕ) :
+work/Erdos197/Sharpness.lean:367: theorem deficit_le_full (S : Set ℤ) (q r T : ℤ) : deficit S q r T ≤ deficit S 1 0 T := by
+work/Erdos197/Sharpness.lean:374: theorem geneson_terminal_ratio_bound (q r : ℤ) (k : ℕ) :
+work/Erdos197/Sharpness.lean:387: theorem stageMax_ge_index (k : ℕ) : k+1 ≤ stageMax k := by
+work/Erdos197/Sharpness.lean:394: theorem geneson_terminal_scale_ge_index (k : ℕ) : (k:ℤ)+1 ≤ sharpT k (k+1) := by
+work/Erdos197/Sharpness.lean:400: theorem geneson_terminal_deficit_diverges (K : ℕ) :
+work/Erdos197/Sharpness.lean:408: theorem geneson_terminal_ratio_tends_to_zero (q r : ℤ) (a b : ℕ) (ha : 0 < a) :
+work/Erdos197/Sharpness.lean:438: theorem no_universal_linear_deficit_bound (q r : ℤ) (a b : ℕ) (ha : 0 < a) :
+work/Erdos197Interval/Basic.lean:37: structure Good (L R : ℕ) (σ : ℕ → ℕ) : Prop where
+work/Erdos197Interval/Basic.lean:45: theorem ne (hσ : Good L R σ) {x y : ℕ} (h : L ≤ x ∧ x ≤ R ∧ L ≤ y ∧ y ≤ R ∧ x ≠ y) :
+work/Erdos197Interval/Basic.lean:50: theorem alt (hσ : Good L R σ) {g : ℕ} (hg : 0 < g) (m : ℕ) :
+work/Erdos197Interval/Basic.lean:74: theorem flood (hσ : Good L R σ) {h c c₁ : ℕ} (hh : 0 < h) (hc₁ : c₁ = c + h) (k : ℕ) :
+work/Erdos197Interval/Basic.lean:108: theorem rule (hσ : Good L R σ) {h x x₁ w w' : ℕ} (hh : 0 < h) (hx₁ : x₁ = x + h)
+work/Erdos197Interval/Basic.lean:120: theorem ruleA (hσ : Good L R σ) {x x₁ w : ℕ} (hx₁ : x₁ = x + 1)
+work/Erdos197Interval/Basic.lean:132: theorem ruleB (hσ : Good L R σ) {x x₂ w : ℕ} (hx₂ : x₂ = x + 2)
+work/Erdos197Interval/Basic.lean:143: theorem par (hσ : Good L R σ) {x x₁ y y₁ : ℕ} (hx₁ : x₁ = x + 1) (hy₁ : y₁ = y + 1)
+work/Erdos197Interval/Basic.lean:151: theorem lead_iff (hσ : Good L R σ) (hLR : L + 2 ≤ R) {x x₁ : ℕ} (hx₁ : x₁ = x + 1)
+work/Erdos197Interval/Basic.lean:167: theorem lemmaI (hσ : Good L R σ) {c u b u' b' : ℕ} (hLR : L + 2 ≤ R)
+work/Erdos197Interval/Basic.lean:192: theorem lemmaII (hσ : Good L R σ) {c d u₁ b₁ u₂ b₂ u₃ b₃ : ℕ} (hLR : L + 2 ≤ R)
+work/Erdos197Interval/Basic.lean:240: theorem gadget_core {M : ℕ} {σ : ℕ → ℕ} (hM : 8 ≤ M) (hσ : Good M (2 * M + 6) σ)
+work/Erdos197Interval/Basic.lean:288: theorem gadget_thm (M : ℕ) (hM : 8 ≤ M) (σ : ℕ → ℕ)
+work/Erdos197Interval/Basic.lean:307: theorem no_ap {v : ℕ → ℕ}
+work/Erdos197Interval/Basic.lean:320: theorem corollary (S : Set ℕ) (f : ℕ ≃ S)
+work/Erdos197Tower/Witness.lean:24: structure Adm (S : Set ℕ) (ρ : ℕ → ℕ) : Prop where
+work/Erdos197Tower/Witness.lean:34: theorem witness (hρ : Adm S ρ) {w δ M : ℕ} (hδ : 1 ≤ δ) (hM : 8 ≤ M) (hw : w ∈ S)
